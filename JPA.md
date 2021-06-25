@@ -95,16 +95,14 @@ ex) MySQL DB, Oracle DB
 ### JPA  동작 과정
 * JPA는 애플리케이션과 JDBC사이에서 동작함 `JDBC는 자바에서 데이터베이스에 접속할수있도록하는 API`
 * 개발자가 JPA를 사용하면, JPA 내부에서 JDBC API를 사용하여 SQL을 호출하여 DB와 통신한다.
-
-`<JPA 저장>`
-![](https://blog.kakaocdn.net/dn/dFs2LR/btqyG7GAg7V/a2WeG1kC4F0MYCZOQFGEo0/img.png)
-* MemberDAO에서 객체를 저장하고 싶을때 개발자는 JPA에 Member 객체를 넘긴다
-
 `<JPA 구성요소>`
 1. javax.persistance 패키지로 정의된 API 그자체
 2. JPQL(Java Persistence Query Language;객체지향 쿼리 언어) `JPQL은 관계형 데이터베이스의 엔티티에 대한 쿼리를 만드는데 사용`
 3. 객체/관계 메타데이터
 
+`<JPA 저장>`
+![](https://blog.kakaocdn.net/dn/dFs2LR/btqyG7GAg7V/a2WeG1kC4F0MYCZOQFGEo0/img.png)
+* MemberDAO에서 객체를 저장하고 싶을때 개발자는 JPA에 Member 객체를 넘긴다
 `<JPA 내부동작>`
 1. Member 엔티티를 분석
 2. INSERT SQL을 생성
