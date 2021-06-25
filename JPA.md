@@ -1,4 +1,6 @@
 # JPA(Java Persistence API)에 대해서
+***
+
 ## ORM(object Relational Mapping; 객체-관계매핑)
 
 * 객체와 관계형 데이터베이스의 데이터를 자동으로 매핑(연결)해주는 것을 말함
