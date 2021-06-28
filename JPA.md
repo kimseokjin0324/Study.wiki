@@ -100,6 +100,16 @@ ex) MySQL DB, Oracle DB
 2. JPQL(Java Persistence Query Language;객체지향 쿼리 언어) `JPQL은 관계형 데이터베이스의 엔티티에 대한 쿼리를 만드는데 사용`
 3. 객체/관계 메타데이터
 
+`<JPA를 사용하는이유>`
+- SQL 중심적인 개발에서 객체 중심으로 개발
+- 개발 생산성 향상
+- 유지보수 편의
+- 패러다임의 불일치 해결
+- 성능 향상
+- 데이터 접근 추상화와 벤더 독립성
+- 자바 ORM 표준 기술
+
+
 `<JPA 저장>`
 ![](https://blog.kakaocdn.net/dn/dFs2LR/btqyG7GAg7V/a2WeG1kC4F0MYCZOQFGEo0/img.png)
 * MemberDAO에서 객체를 저장하고 싶을때 개발자는 JPA에 Member 객체를 넘긴다
