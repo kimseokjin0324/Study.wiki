@@ -263,7 +263,7 @@ transaction.commit();
 1.memberA가 컨텍스트에 영속되면, 우선 1차 캐시로 들어가고 쿼리는 SQL 버퍼에 넣어진다.
 2.memberB가 다음으로 컨텍스트에 영속되면, 1차캐시로 들어가고 쿼리는 SQL버퍼에 넣어진다. 
 
-![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbgRAP6%2FbtqFbB1uCQG%2F6yRnxmE2SevKVNMWMsLAK1%2Fimg.png)  
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FPoi51%2FbtqFaDfbl3g%2FLk3LB6966XcEG8nuNdyXC0%2Fimg.png)  
 3.transaction을 commit하거나,컨텍스트에 버퍼를 비우도록 명령하면(flush)  
 ->버퍼의 쿼리가 DB로 넘어간다.  
 ![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2Fedxd3C%2FbtqFct9Mvcy%2FYKyatg5I4lQKlQfJV0yo01%2Fimg.png)
