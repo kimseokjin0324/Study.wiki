@@ -209,12 +209,14 @@ JPA는 보통 트랜잭션을 커밋하는 순간 영속성 컨텍스트에 새�
 `영속성 컨텍스트가 엔티티를 관리하면 생기는 장점`
 1. 1차 캐시
 2. 동일성 보장
-3. 트랜잭션을 지원하는 쓰기 지원
+3. 트랜잭션을 지원하는 쓰기 지연
 4. 변경 감지 
 5. 지연 로딩 
 
 ### <1차 캐시>
-영속성 컨텍스트 내부에 캐시가 있는데 이를 1차 캐시`데이터나 값을 미리 복사해 놓는 임시 장소`라고 한다. 영속 상태의 엔티티를 이곳에 저장한다. 1차 캐시의 키는 식별자값(데이터베이스의 기본 키 )이고 값은 엔티티 인스턴스이다.
+영속성 컨텍스트 내부에 캐시가 있고 (id,instance)의 맵 형태를 갖고 엔티티가 저장이 된다. 이를 1차 캐시`데이터나 값을 미리 복사해 놓는 임시 장소`라고 한다. 영속 상태의 엔티티를 이곳에 저장한다. 1차 캐시의 키는 식별자값(데이터베이스의 기본 키 )이고 값은 엔티티 인스턴스이다.
+
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FblsBzW%2FbtqFcN1dVRK%2FEYpjNc8R8tnJSpRtIC6Fj1%2Fimg.png)
 
 <조회하는 방법>
 > Member member=em.find(Member.class,"member1"); //em.find(엔티티 클래스 타입, 식별자 값);
@@ -226,6 +228,14 @@ JPA는 보통 트랜잭션을 커밋하는 순간 영속성 컨텍스트에 새�
 4. 조회한 데이터로 엔티티를 생성해 1차 캐시에 저장한다(엔티티를 영속상태로 만든다.)
 5. 조회한 엔티티를 반환한다. 
 
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbgRAP6%2FbtqFbB1uCQG%2F6yRnxmE2SevKVNMWMsLAK1%2Fimg.png)
+
+1. em.persist(member)로 member가 영속성 컨텍스트에 영속되면, 1차 캐시는 이를 담는다.
+2. 이후 조회 시 DB에 접근해서 member1을 탐색하는것이 아니라 1차 캐시를 먼저 훝어 member1을 바로 찾을 수 있고
+3. 캐시에 없다면 DB에서 검색 후 해당 객체를 1차 캐시에 저장하고 반환한다. 
+* 이런 1차 캐시를 거친 조회로 엔티티의 동일성 보장이 가능하다.
+
+
 ### <영속 엔티티의 동일성 보장>
 영속성 컨텍스트는 엔티티의 동일성을 보장한다.
 > Member a = em.find(Member.class,"member1");  
@@ -236,10 +246,28 @@ System.out.print(a==b); //true
 동등성 비교: 실제 인스턴스는 다를 수 있지만 인스턴스가 가지고 있는 값이 같다. `equals()`메소드를 구현해서 비교한다.
 
 ### 트랜잭션을 지원하는 쓰기 지연(transactional write-behind)
-`em.find(member)`를 ㅇ사용해 member를 저장해도 바로 INSERT SQL이 DB에 보내지는것이 아님  
+`em.find(member)`를 사용해 member를 저장해도 바로 INSERT SQL이 DB에 보내지는것이 아님  
 엔티티 매니저는 트랜잭션을 커밋하기 직전까지 내부 쿼리 저장소에 INSERT SQL을 모아둔다.  
 트랜잭션을 커밋` 관계형 데이터베이스 관리 시스템(RDBMS)에서 트랜잭션을 종료하고 다른 사용자에게 변경된 모든 사항을 보이도록 만드는 문`할 때 모아둔 쿼리를 DB에 보낸다.  
 이것을 트랜잭션을 지원하는 쓰기 지연이라고 한다. 
+> transaction.begin();  
+em.persist(memberA);  
+em.persist(memberB);  
+//----1------  
+em.flush();  
+//----2-----  
+transaction.commit();
+
+* SQL 쿼리를 바로 전송할수도, 나중으로 지연시킬수도 있다.  
+-> 쿼리를 쓰기 지연SQL버퍼에 쿼리를 담아 뒀다가,영속성 컨텍스트의 명령에 따라 DB에 전송되기 때문이다. 
+1.memberA가 컨텍스트에 영속되면, 우선 1차 캐시로 들어가고 쿼리는 SQL 버퍼에 넣어진다.
+2.memberB가 다음으로 컨텍스트에 영속되면, 1차캐시로 들어가고 쿼리는 SQL버퍼에 넣어진다. 
+
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbgRAP6%2FbtqFbB1uCQG%2F6yRnxmE2SevKVNMWMsLAK1%2Fimg.png)  
+3.transaction을 commit하거나,컨텍스트에 버퍼를 비우도록 명령하면(flush)  
+->버퍼의 쿼리가 DB로 넘어간다.  
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2Fedxd3C%2FbtqFct9Mvcy%2FYKyatg5I4lQKlQfJV0yo01%2Fimg.png)
+
 
 ### 변경 감지
 JPA로 엔티티를 수정할 때는 단순히 엔티티를 조회해서 데이터를 변경하면 된다.  
@@ -259,6 +287,10 @@ transaction.begin();
 Member member=em.find(Member.class,"member1');  
 member.setName("뇨영삼");  
 transaction.commit();
+
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FdG1iTX%2FbtqFa7GzKP5%2FtCELwKVoc1dz9DgjNN58CK%2Fimg.png)  
+* SQL이 flush 되기전,SQL 버퍼에 저장될 당시의 객체 값(스냅샷값)과 엔티티의 현재 값을 비교하여 수정이 있을 경우 SQL을 일괄 변경하여 DB에 업데이트 하는 것이다.  
+=> 이때 해당 객체만 변경하는 것이 아니라, 모든 객체의 SQL을 전부 변경한다. 
 
 ### 플러시 
 플러시는 영속성 컨텍스트의 변경 내용을 데이터베이스에 반영한다.  
