@@ -283,11 +283,33 @@ JPA의 대표적인 구현체로는 **Hibernate**, EclipseLink, DataNucleus, Ope
 `Framework:하나의 애플리케이션을 구축할때 모든 애플리케이션의 공통적인 개발환경을 제공해 주는것 `
 ***
 ## Hibernate
-자바 기반의 ORM, JPA 구현체 중 하나 
+* 자바 기반의 ORM, JPA 구현체 중 하나 
+* DB서버에 있는 관계형 DB table과 java객체를 매핑(연결)시켜 사용하는 프레임워크
+* Hibernate와 관련된 계층은 Data Access layer == Persistence(영속성) layer
+* Hibernate는 SQL을 직접 사용하지 않는다
+* Repository 계층을 관리함으로 객체 지향적으로 데이터를 관리, 개발자가 비지니스 로직에 집중할 수 있는 환경을 제공함
 
-DB서버에 있는 관계형 DB table과 java객체를 매핑(연결)시켜 사용하는 프레임워크
+### Hibernate Architecture
+![](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbxUFbZ%2FbtqCTxF9HGH%2Frvhbovd7sUcJUE6BDSW7rk%2Fimg.png)
+1. Configuration(설정):일반적으로 hybernate.properties 또는 hibernate.cfg.xml 파일로 작성한다  
+Java 환경에서는 @Configuration으로 주석을 단 클래스 Configuration이다.  
+Session Factory에서 Java Application 및 Database와 함께 작업할 때 사용한다.
+2. Session Factory: 사용자 어플리케이션에서 Session Factory에 Session 객체를 요청하면 Session Factory는 Configuration 정보를 사용하여 Session Object를 인스턴스화 한다.
+3. Session: 응용 프로그램과 데이터베이스 간의 상호작용을 나타낸다.  
+세션의 인스턴스는 SessionFactory Bean으로 부터 발생
+4. Query: 응용프로그램이 하나 이상의 저장된 객체(Persistence Object)에 대해 데이터베이스를 쿼리할수 있게 한다.
+5. First-level cache: 데이터베이스와 상호작용 하는 동안 Hibernate Session 객체가 사용하는 기본 캐시를 나타냄  
+Session cache라고도 하며, 현재 세션 내에서 객체를 현재 Session에 저장함, Session에 저장된 객체에서 DB에 하는 모든 요청은 Session cache를 거친다.  
+Session 객체가 활성중일 때만 Session cache를 사용할수 있다.
+6. Transaction: 데이터의 영속성을 달성시키고 예기치못한 상황이 발생할 경우 롤백 할수있게한다.
+7. Persistent objects: 관계형 데이터베이스의 한 필드로서 유지도니느 평범한 오래된 Java객들(POJOs)이다.  
+구성 파일(hibernate.cfg.xml 또는 hybernate.properties)에서 구성하거나 @Entity 어노테이션으로 선언할수있다.
+8. Second-level-cache: 여러 세션에 걸쳐 세션을 저장하는 데 사용됨(application 단위의 cache).  
+Second-level-cache는 명시적으로 사용되며,해당 캐시에 대한 캐시공급자를 제공해야 한다.  
+일반적인 Second-level-cache 공급자 중 하나로 EhCache가 있다. 
 
-Hibernate와 관련된 계층은 Data Access layer == Persistence(영속성) layer
 
+***
+## Spring JPA
 
-
+pring Data JPA는 Spring에서 제공하는 모듈 중 하나로, JPA를 더 쉽고 편하게 사용할 수 있도록 도와줍니다. JPA를 한단계 추상화 시킨 Repository 인터페이스를 제공합니다.
