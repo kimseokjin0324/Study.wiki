@@ -1,3 +1,6 @@
+# 2021/6/29 
+***
+
 # 프로젝트 생성
 https//start.spring.io ->spring initializr을 이용해서 프로젝트를 만든다.  
 > 기본 셋업
@@ -78,4 +81,20 @@ MVC,템플릿 엔진 예제)
 API 컨트롤러 추가를 해준다  
 API 컨트롤러는 html에 결과값이 들어가는것이나라 return 값 자체가 들어가게 된다.(json형식(key,value)로 이뤄진 파일들이 출력이된다)  
 ![](https://ifh.cc/g/10jEbL.png)  
-![](https://ifh.cc/g/i086wr.png)
+![](https://ifh.cc/g/i086wr.png)  
+html은 무거운 방식의 코드->최근에는 json으로 반환하는게 트랜드임  
+> @ResponseBody 사용원리  
+![](https://ifh.cc/g/9WX4Sv.png)  
+* @RsponseBody를 사용
+  - HTTP의 BODY에 문자 내용을 직접 반환
+  - viewResolver 대신에 HttpMessageConverter가 동작
+  - 기본 문자처리: StringHttpMessageConverter
+  - **기본 객체처리**: MappingJackson2HttpMessageConverter 
+  - byte 처리 등등 기타 여러 HttpMessageConverter가 기본으로 등록되어 있다.
+1. localhost:8080/hello-api를 입력-<내장 톰캣 서버를 통해서 컨트롤러를 찾는다
+2. @ResponseBody로 인해서 HttpMessageConverter로 전송하는데 객체이기때문에 객체는 json 형태로 변환 한다
+3. 웹브라우저에 json형태로 객체를 반환함 
+
+결론: ** API 방식 객체를 반환하는 방식 **
+
+
