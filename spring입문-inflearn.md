@@ -41,7 +41,41 @@ resources/templates/hello.html라는 파일을 만들어주고
 ![](https://ifh.cc/g/UpbJ8i.png)
 
 ![](https://ifh.cc/g/wNbGhK.png)
- 
 
 
+***
+
  
+# 스프링 웹 개발 기초
+* 정적 컨텐츠(서버에서 하는것이 아니라 파일을 그대로  웹브라우저에서 바로 전해주는것 )  
+* MVC와 템플릿 엔진(서버에서 html을 바꿔서 웹브라우저에 전달해주는 방식 요즘 이패턴으로 개발함)
+* API (json 파일방식, 서버끼리 통신할때 사용한다는듯?)
+
+## 정적 컨텐츠(Static Content)
+* 스프링 부트는 정적인 컨텐츠를 기본적으로 제공함
+![](https://ifh.cc/g/FDaXXe.png) 
+1. 스프링 컨테이너에서 controller가 우선순위를 가지므로 hello-static 관련 컨트롤러 검색 -> 정적 컨텐츠에없음
+2. sources안에서 찾아봄 있으면 반환
+
+***
+## MVC와 템플릿 엔진
+MVC:Model,View,Controller  
+요즘은 View 와 Controller를 쪼개서 개발을 함 
+thymeleaf 엔진의 장점 경로를 주소에 입력해도 코드를 볼수있다. 
+MVC,템플릿 엔진 예제)  
+![](https://ifh.cc/g/7VYtqU.png)  
+1. 위에서 만들었던 컨틀롤러에 새로운 컨트롤러를 추가 기입해준다.(경로:src\main\java\hello\hellospring\controller\HelloController.java)  
+2. return "hello-template"이기 때문에 template으로 가서 템플릿을 새로 만들어 준다.  
+![](https://ifh.cc/g/XQBCRu.png)  
+3. 실행을 시키면 화면 오류가 뜬다 이유)name이라는 키에 값을 주지 않았기때문임
+4.localhost:8080/hello-mvc?name=spring!!을 하면 name에 spring!!이 저장되고 화면에도 출력이된다.  
+![](https://ifh.cc/g/nEF3Zi.png)  
+> 내부동작  
+![](https://ifh.cc/g/1AYKAF.png)
+
+***
+# API
+API 컨트롤러 추가를 해준다  
+API 컨트롤러는 html에 결과값이 들어가는것이나라 return 값 자체가 들어가게 된다.(json형식(key,value)로 이뤄진 파일들이 출력이된다)  
+![](https://ifh.cc/g/10jEbL.png)  
+![](https://ifh.cc/g/i086wr.png)
