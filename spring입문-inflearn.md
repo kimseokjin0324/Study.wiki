@@ -2,8 +2,6 @@
 https//start.spring.io ->spring initializr을 이용해서 프로젝트를 만든다.  
 > 기본 셋업
 ![](https://ifh.cc/g/wBXcYj.png)
-C:\Users\김석진\Desktop\hello-spring (1)\hello-spring\src\main\java\hello\hellospring\HelloSpringApplication.java
-C:\Users\김석진\Desktop\hello-spring (1)\hello-spring\.gradle\7.0.2\dependencies-accessors\dependencies-accessors.lock
 ***
 
 > VSCODE 내에서
