@@ -122,6 +122,44 @@ html은 무거운 방식의 코드->최근에는 json으로 반환하는게 트�
 ![](https://ifh.cc/g/H2423y.png)  
 
 ***
+#2021/6/30
+##회원 서비스 개발
+회원 서비스는 회원 리포지토리,도메인을 활용해서 실제 비지니스 로직을 작성하는 과정  
+1. src/main/java/.. 에 service 패키지를 만들고 클래스를 만든다.  
+![](https://ifh.cc/g/RqBQ16.png)  
+* 회원 가입 코드는 간단하다 memberRepository에 member객체를 저장만하면된다  
+  -memberRepository.save(member);  
+   return member.getId();
+* 비지니스 로직을 만들때 같은 이름이 있는 중복회원 안된다 했음.  
+* ifPresent라는 함수를 쓰는데 현재 존재한다면이라는 조건로직을 실행함(result가 Optional로 감싸져있기 때문에 ifPresent를 사용할수있다)  
+* vscode에서는 ctrl+R -> ctrl->M을 해서 메소드를 추출 
 
+
+***
+## 회원서비스 테스트
+`<src/test/java/hello/hellospring/>`    
+1. 위에서 만든 회원서비스를 테스트하기위해 위 경로에 service폴더를 만들고 MemberServiceTest.java파일을 만든다.
+2. 회원가입이 제대로 되는지 테스트를 진행하여 같은 값을 비교한다. 
+![](https://ifh.cc/g/eCypmQ.png)  
+
+`회원가입 테스트 예외상황`  
+![](https://ifh.cc/g/Xlauf6.png)  
+* 테스트를 진행을 할때는 예외인 상황을 생각하자
+> 테스트를 진행할때는 //given //when //then이 구조를 생각하면서 하면 편하다
+1. member1과 member2에 spring이라는 똑같은 값을 주었다.
+2. 똑같은 값이 나오면 즉 중복일시 이미존재하는 회원임을 나타난다.  
+
+![](https://ifh.cc/g/aLztyJ.png)
+* 위에서 사용했던 try~catch문을 대체한 코드
+> 이때 또 발생할수 있는 문제점이 있다. 작성한 테스트 코드를 전부다 돌릴시 만약 테스트내 똑같은 값으로 각각의 테스트를 진행할경우 오류가 발생할수있다는 문제점이 있다.
+
+![](https://ifh.cc/g/bEyp4o.png)  
+*같은 값으로 각각의 테스트를 진행할경우 같은값이DB에 저장되므로 clear를 시켜줘야한다.
+
+> MemberService레파지토리랑 테스트케이스 레파지토리랑 다름, 그래서 다른인스턴스값을 가질수있다.  
+해결방법_
+![](https://ifh.cc/g/K98RcA.png)  
+![](https://ifh.cc/g/jRqE9Y.png)  
+위와 같이 test코드와 MemberService 코드를 수정해주면 문제점을 해결할수있다. 
 
 
