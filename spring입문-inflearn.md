@@ -162,4 +162,45 @@ html은 무거운 방식의 코드->최근에는 json으로 반환하는게 트�
 ![](https://ifh.cc/g/jRqE9Y.png)  
 위와 같이 test코드와 MemberService 코드를 수정해주면 문제점을 해결할수있다. 
 
+***
+# 스프링 빈과 의존관계
+## 스프링 빈?
+Spring IOC 컨테이너가 관리하는 자바 객체를 빈(bean)이라고 함  
+## IOC?
+- IoC(제어권의 역전): 객체의 생성, 생명주기의 관리까지 모든 객체에 대한 제어권이 바뀌었다는 것을 의미
+ - 컴퓨넌트 의존관계 결정(Coponent dependency resolution),설정(configuration)및 생명주기(lifecycle)를 해결하기 위한 디자인 패턴(Design Pattern)  
+## 스프링 빈을 등록하고 의존관계 설정하기 
+* 회원 컨트롤러가 회원서비스와 회원 리포지토리를 사용할 수 있게 **의존관계**를 준비해야함 
+1. membercontroller 작성  
+`src/main/java/.../controller 안에 membercontroller를 작성`
+* 회원 컨트롤러에 의존관계 추가
+![](https://ifh.cc/g/C3oZJ4.png)  
+* 생성자에 @Autowired가 있으면 스프링이 연관된 객체를 스프링 컨테이너에 찾아서 넣어준다  
+이렇게 객체 의존관계를 외부에서 넣어주는것을 DI(Dependaency Interface;의존성 주입)이라고 함
+* 이전 테스트에서는 개발자가 직접 주입, 이 예제에서는 @Autowired에 의해 스프링이 주입해준다.  
+![](https://ifh.cc/g/9vnL8I.png)  
+> helloController는 스프링이 제공하는 컨트롤러여서 스프링 빈으로 자동 등록  
++ @Controller 어노테이션을 하면 스프링빈으로 자동 등록 된다.
+
+### 스프링 빈을 등록하는 2가지 방법
+1. 컴포넌트 스캔과 자동 의존관계 설정 (위에서 한 예제)
+2. 자바 코드로 직접 스프링 빈 등록하기  
+
+### 컴포넌트 스캔 원리
+* @Component 에노테이션이 있으면 스프링 빈으로 자동등록
+* @Controller 컨트롤러가 스프링 빈으로 자동 등록된 이유는 어노테이션안에 @Component가  
+있음
+* @Component를 포함하는 다음 애노테이션도 스프링 빈으로 자동 등록  
+  - @Controller
+  - @Service
+  - @Repository
+>  회원 서비스 스프링 빈 등록  
+![](https://ifh.cc/g/HeRmdL.png)  
+참고: 생성자에 @Autowired를 사용하면 객체 생성 시점에서 스프링 컨테이너에서 해당 스프링 빈을 찾아서 주입한다. 생성자가 1개만 있으면 @Autowired는 생략할수있다.
+
+>회원 리포지토리 스프링빈 등록  
+![](https://ifh.cc/g/N1Rvnz.png)
+
+  
+![](https://ifh.cc/g/qwU0fT.png)
 
