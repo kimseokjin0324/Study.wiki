@@ -202,5 +202,8 @@ Spring IOC 컨테이너가 관리하는 자바 객체를 빈(bean)이라고 함
 ![](https://ifh.cc/g/N1Rvnz.png)
 
   
-![](https://ifh.cc/g/qwU0fT.png)
+![](https://ifh.cc/g/qwU0fT.png)  
 
+## 자바 코드로 직접 스프링 빈 등록하기 (스프링 빈 등록 하는거 알아보기)
+- 회원 서비스와 회원 리포지토리의 @Service, @Repository, @Autowired를 지우고 시작  
+* /src/main/java 폴더 안에 SpringConfig.java를 만듬
