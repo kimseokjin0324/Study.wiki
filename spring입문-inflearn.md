@@ -206,4 +206,49 @@ Spring IOC 컨테이너가 관리하는 자바 객체를 빈(bean)이라고 함
 
 ## 자바 코드로 직접 스프링 빈 등록하기 (스프링 빈 등록 하는거 알아보기)
 - 회원 서비스와 회원 리포지토리의 @Service, @Repository, @Autowired를 지우고 시작  
-* /src/main/java 폴더 안에 SpringConfig.java를 만듬
+* /src/main/java 폴더 안에 SpringConfig.java를 만듬  
+![](https://ifh.cc/g/dgBDSn.png)  
+* 향후 메모리 리포지토리를 다른 리포지토리로 변경할 예정임-> 컴포넌트 스캔방식 대신 자바코드로 스프링빈을 설정  
+> XML로 설정하는 방식 있지만 최근에는 잘사용하지 않는다.  
+DI에는 필드 주입,setter 주입, 생성자 주입 이렇게 3가지 방법이있다. 의존관계가 실행중 동적으로 변경되는 경우가  
+거의없기 때문에 생성자 주입을 권장(우리가 위에서 코드 만든부분)  
+> 실무에서는 주로 정형화된 컨트롤러, 서비스 ,리포지토리 같은 코드는 컴포넌트 스캔 사용  
+  정형화 되지 않거나, 상황에 따라 구현 클래스를 변경해야하면 설정을 통해 스프링 빈으로 등록  
+> 주의: @Autowired를 통한 DI는 helloController,memberService등과 같이 스프링이 관리하는  
+객체에서만 동작한다. 스프링 빈으로 등록하지않고 내가 직접 생성한 객체에서는 동작하지 않는다.  
+
+# 회원 관리 예제-웹 MVC 개발
+* 회원 웹 기능:홈 화면 추가
+* 회원 웹 기능: 등록
+* 회원 웹 기능: 조회  
+## 회원 웹 기능- 홈 화면 추가 
+### 홈 컨트롤러 추가
+![](https://ifh.cc/g/6B0VkC.png)  
+### 회원 관리용 홈 추가 
+* src/main/resources/templates에 home.html 추가하기  
+![](https://ifh.cc/g/KMD4IZ.png)  
+* 성공한 사진  
+![](https://ifh.cc/g/VUoxgt.png)  
+![](https://ifh.cc/g/cZ3fHC.png)  
+![](https://ifh.cc/g/rFwvWt.png)  
+홈화면 추가한 사진들이다 다음은 회원 웹 기능중 등록에 대해서 추가하겠다.
+
+## 회원 웹 기능: 등록  
+![](https://ifh.cc/g/z3gMO2.png)  
+MemberController에 등록 폼이 나오도록 코드를 짠다(껍데기는 만듬)
+![](https://ifh.cc/g/dmJhZw.png)  
+<form></form>은 입력을 할수있는 html코드이다.  
+![](https://ifh.cc/g/5HMh1W.png)  
+ 
+@GetMapping은 데이터를 조회할때 주로 쓰임  
+![](https://ifh.cc/g/1W4X1s.png)  
+*  MemberController 클래스 안 @GetMapping을 보면  
+return "members/createMemberForm" 이므로 아까만든 createMemberForm.html 파일로 접근한다.
+* <form></form>코드 사이 <input ~~>안의 name="name"은 서버로 넘어올때 key가 된다.
+* createMemberForm.html 코드안에서 <form action="/members/new" method="post"> 방법이 post이므로 MemberController에서 @PostMapping()을 찾는다.@PostMapping은 데이터를 form형태에 넣어서 전달할때 주로 쓰임(등록시)
+![](https://ifh.cc/g/g1wnB0.png)  
+* @PostMapping에서 MemberForm form 변수를 사용하므로 아까 만든 MemberForm형태를 살펴보면 name을 get하고 set하는 코드가 등록이 되어있다. 
+ 
+ 
+
+
