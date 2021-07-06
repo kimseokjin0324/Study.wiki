@@ -287,3 +287,8 @@ H2 데이터베이스는 교육용으로 좋음
 ![](https://ifh.cc/g/H2iUr1.png)  
 그 이후 H2데이터베이스에 데이터가 잘저장되는지 확인  
 ![](https://ifh.cc/g/I5nlf3.png)
+
+## 스프링 JdbcTemplate 
+* 순수 Jdbc와 동일한 환경설정을 하면됨
+* 스프링 JdbcTemplate과 MyBatis 같은 라이브러리는 JDBC API에서본 반복 코드들을 대부분 제거해주면됨 but SQL은 직접 작성
+* JdbcTemplate은 실무에서도 많이 사용  
