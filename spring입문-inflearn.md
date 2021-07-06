@@ -280,7 +280,10 @@ H2 데이터베이스는 교육용으로 좋음
 *** 
 ### 순수 JDBC(20년전 방식) 이거는 스프링입문 pdf 파일참조
 * 환경 설정 : build.gradle 파일에 jdbc,h2데이터베이스 관련 라이브러리 추가 
-
-## Spring 통합 테스트  
-스프링 컨테이너와 DB까지 연결한 통합 테스트를 진행해보자 
-
+![](https://ifh.cc/g/loT0c0.png)  
+![](https://ifh.cc/g/BEqm3d.png)  
+![](https://ifh.cc/g/XCPIXp.png)  
+![](https://ifh.cc/g/GXM4E1.png)  
+![](https://ifh.cc/g/H2iUr1.png)  
+그 이후 H2데이터베이스에 데이터가 잘저장되는지 확인  
+![](https://ifh.cc/g/I5nlf3.png)
