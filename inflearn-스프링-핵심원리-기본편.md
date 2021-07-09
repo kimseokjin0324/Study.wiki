@@ -286,6 +286,42 @@ EJB 등장으로 개발자는 비지니스 로직에 집중할수있는 환경 �
 ![](https://ifh.cc/g/Ue5f5K.png)  
 ![](https://ifh.cc/g/YCNnPs.png)  
 
- 
+## 주문과 할인 도메인을 개발
+1. hello.core아래 discount 패키지를 생성
+2. 할인정책인터페이스를만듬(DiscountPolicy.interface)  
+![](https://ifh.cc/g/2rKe9S.png)
+3. 할인정책인터페이스를 만들었으니 정액할인정책 구현체를 만듦  
+![](https://ifh.cc/g/193PJh.png)  
+4. hello.core아래 order패키지를 생성
+5. Order 도메인을 만듦
+6. Order서비스 인터페이스를 만듦  
+![](https://ifh.cc/g/m7nV6W.png)  
+7. OrderService 구현체를 만듦    
+![](https://ifh.cc/g/HaY9rq.png)
+
+## 주문과 할인 도메인 실행과 테스트 
+1. 메인메소드에서 주문서비스 테스트 
+![](https://ifh.cc/g/lJvh99.png)  
+* 메인메소드에서 테스트를 하는것은 좋은방법이아님-> 테스트 코드작성
+2. 테스트 코드를 생성
+![](https://ifh.cc/g/c7N2Uj.png)  
+단위테스트가 중요하다. (순수 자바코드로 테스트하는것)
+* 인터페이스와 구현체를 잘구분함 -> 다형성을 잘 이용함 -> 만약에 요구사항을 바꿨을때 객체지향적으로 잘 개발했을까? 클라이언트에 영향을 주는것인가 확인해봐야함!
+
+***  
+## 새로운 할인 정책 개발 
+* 새로운 할인 정책을 확장해보자(기획자가 나타나서 할인정책을 적용해야함ㅠㅠ) 
+![](https://ifh.cc/g/xmIkME.png)  
+
+* RateDiscountPolicy 추가 (간단함)-RateDiscountPolicy만 추가로 개발하면됨
+1.  
+![](https://ifh.cc/g/3OccR1.png)  
+2. 테스트케이스를 만들려면 만든 코드의 클래스명에 드래그한다음 ctrl+shift+T을 누르면 자동으로만들어줌  
+![](https://ifh.cc/g/zpDUT3.png)  
+3. 테스트 코드를 작성한다(성공인경우, 실패인경우 테스트할때는 성공과 실패 모두 테스트해야함)
+![](https://ifh.cc/g/BgfKMm.png)    
+![](https://ifh.cc/g/7WvAte.png)  
+* 실패인경우 예측한(Expected)은 1000원이지만 실제값은 0원이기때문에 실패했다고 뜸 테스트 성공 
+
 
 
