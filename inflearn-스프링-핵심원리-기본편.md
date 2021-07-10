@@ -1,5 +1,5 @@
 # Spring의 등장 배경
-Spring이 등장하기 잉전 EJB(Enterprise JavaBeans)는 애플리케이션의 업무 로직을 담당하는 자바 표준 기술이었음.  
+Spring이 등장하기 이전 EJB(Enterprise JavaBeans)는 애플리케이션의 업무 로직을 담당하는 자바 표준 기술이었음.  
 
 EJB 등장으로 개발자는 비지니스 로직에 집중할수있는 환경 갖춤, but 하나의 기능을 구현하기 위해 클래스 간 상속, 인터페이스 구현등 클래스 간 의존도가 커지는 현상이 생김.
 
@@ -322,6 +322,73 @@ EJB 등장으로 개발자는 비지니스 로직에 집중할수있는 환경 �
 ![](https://ifh.cc/g/BgfKMm.png)    
 ![](https://ifh.cc/g/7WvAte.png)  
 * 실패인경우 예측한(Expected)은 1000원이지만 실제값은 0원이기때문에 실패했다고 뜸 테스트 성공 
+
+## 새로운 할인 정책 적용과 문제점
+할인 정책을 변경하려면 클라이언트인 OrderServiceImpl 코드를 고쳐야한다. 
+* 문제점 발견
+  - 우리는 역할과 구현을 충실하게 분리함(O)
+  - 다형성도 활용, 인터페이스와 구현 객체를 분리했다(O)
+  - OCP,DIP같은 객체지향 설계 원칙을 준수했는가?->그렇게 보이지만 X
+  - DIP: 주문서비스 클라이언트(OrderServiceImpl)는 DiscountPolicy 인터페이스에 의존하면서 DIP를 지킨것 같은데...
+       - 클래스 의존관계를 분석해보자, 추상(인터페이스)뿐만 아니라 구체(구현)클래스에도 의존하고 있다
+       - 추상(인터페이스) 의존: DiscountPolicy
+       - 구체(구현_ 클래스: FixDiscountPolicy, RateDiscountPolicy  
+![](https://ifh.cc/g/XzplHK.png)  
+![](https://ifh.cc/g/JsgYy7.png)
+  - OCP:변경하지 않고 확장할수 있다고 햇는데
+       - 지금 코드는 기능을 확장해서 변경하면,클라이언트 코드에 영향을 줌 (OCP를 위반)
+       - FixDiscount에서 RateDiscount로 코드를 변경하는순간 OCP위반!
+
+
+### 어떻게 문제를 해결할수 있을까
+* 클라이언트 코드인 OrderServiceImpl 은 DiscountPolicy의 인터페이스 뿐만아니라 구체클래스도 함꼐 의존
+   - 그래서 구체 클래스를 변경할때 클라이언트 코드도 함께 변경해야한다
+* DIP위반 -> 추상에만 의존하도록 변경(인터페이스에만 의존하도록)
+* DIP를 위반하지 않도록 인터페이스에만 의존하도록 의존관계를 변경하면된다.
+![](https://ifh.cc/g/ON6jdL.png)  
+> 인터페이스에만 의존하도록 코드를 변경
+![](https://ifh.cc/g/KvE03g.png)  
+* 인터페이스에만 의존하도록 설계와 코드를 변경
+* 그런데 구체가 없는데 어떻게 코드를 실행할수있을까?
+   - 실제 실행 해보면 NPE(Null Point Exception)가 발생한다.
+
+> 해결방법
+* 이문제를 해결하려면 누군가 클라이언트인 OrderServiceImpl에 DiscountPolicy 의 구현객체를 대신 생성하고 주입하면 해결이된다
+
+## 관심사의 분리(중요)
+> 관심사를 분리하자
+* 배우는 본인의 역할인 배역을 수행하는 것에만 집중해야한다.
+* 디카프리오는 어떤 여자 주인공이 선택되더라도 똑같이 공연할수 있어야함
+* 공연을 구성하고 담당배우를 섭외, 역할에 맞는 배우를 지정하는 책임을 담당하는 별도의 공연 기획자가 있어야한다
+* 공연기획자를 만들고, 배우가 공연 기획자의 책임을 확실히 분리
+
+### AppConfig 등장
+* 애플리케이션의 전체 동장 방식을 구성(config)하기 위해 '구현 객체를 생성' 하고,"연결"하는 책임을 가지는 별도의 설정 클래스를 만들자
+![](https://ifh.cc/g/emacyD.png)  
+* AppConfig는 애플리케이션의 실제 동작에 필요한 '구현객체를 생성'한다
+   - MemberServiceImpl
+   - MemoryMemberRepositoty
+   - OrderServiceImpl
+   - FixDiscountPolicy
+* AppConfig는 생성한 객체 인스턴스의 참조(래퍼런스)를 생성자를 통해서 주입 연결해준다.
+![](https://ifh.cc/g/x26cIN.png)
+    - MemberServiceImpl에는 MemoryMemberRepository가 들어가고
+    - OrderServiceImpl에는 MemoryMemberRepository와 FixDiscountPolicy가 들어간다  
+> MemberServiceImpl- 생성자 주입
+![](https://ifh.cc/g/XklSsX.png)  
+* 설계변경으로 MemberServiceImpl은 MemoryMemberRepository 를 의존하지 않는다
+* 단지 MemberRepository 인터페이스만 의존한다
+* MemberServiceImpl 입장에서 생성자를 통해 어떤 구현객체가 들어올지는 알수없다
+* MemberService의 생성자를 통해서 어떤 구현객체가 들어올지는 AppConfig가 결정한다
+* 이제 MemberServiceImpl은 의존관계에 대한 고민은 외부에 맞기고 실행에만 집중하면된다. \
+![](https://ifh.cc/g/UNNoYs.png)  
+* 객체의 생성과 연결은 AppConfig 가 담당
+* DIP완성 MemberServiceImpl은 MemberRepository인 추상에만 의존하면된다
+* 객체를 생성하고 연결하는 역할과 실행하는 역할이 명확히 분리됐다. 
+
+![](https://ifh.cc/g/Az2y0g.png)  
+* appconfig객체는 memoryMembewrRepository를 생성하고 memberServiceImpl을 생성하면서 생성자로 전달한다
+* 클라이언트인 memberServiceImpl입장에서 의존관계를 마치 주입하는것과 같다고해서 DI(dependency injection)이라고 한다
 
 
 
