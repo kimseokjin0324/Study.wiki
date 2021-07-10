@@ -390,5 +390,16 @@ EJB 등장으로 개발자는 비지니스 로직에 집중할수있는 환경 �
 * appconfig객체는 memoryMembewrRepository를 생성하고 memberServiceImpl을 생성하면서 생성자로 전달한다
 * 클라이언트인 memberServiceImpl입장에서 의존관계를 마치 주입하는것과 같다고해서 DI(dependency injection)이라고 한다
 
-
+> OrderServiceImpl-생성자 주입
+![](https://ifh.cc/g/9ooSBL.png)  
+* 설계변경으로 OrderServiceImpl은 FixDiscountPolicy를 의존하지않는다
+* 단지 DiscountPolicy 인터페이스에만 의존한다
+* OrderServiceImpl에는 MemoryMemberRepository와 FIxDiscountPolicy에만 집중하면된다
+![](https://ifh.cc/g/wglz2T.png)  
+* MemberAPP 코드 수정
+![](https://ifh.cc/g/bYM9nc.png)  
+* OrderAPPP 수정
+![](https://ifh.cc/g/TD0fzd.png)  
+![](https://ifh.cc/g/LTzFbb.png)  
+* 테스트 코드 수정 
 
