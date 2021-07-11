@@ -408,4 +408,18 @@ EJB 등장으로 개발자는 비지니스 로직에 집중할수있는 환경 �
 * 배역,배우를 생각해보자, AppConfig는 공연 기획자이다
 * AppConfig는 구체 클래스를 선택한다, 배역에 맞는 담당배우를 선택한다, 애플리케이션이 어떻게 동작해야 할지 전체 구성을 책임진다
 * 이제 각 배우들은 담당 기능을 실행하는 책임만 지면된다
+*** 
+### Appconfig 리팩터링
+현재 AppConfig를 보면 중복이 있고, '역할'에 따른 '구현'이 잘안보인다.  
+![](https://ifh.cc/g/z3NFtA.png) 
+![](https://ifh.cc/g/J68ume.png)  
+![](https://ifh.cc/g/LMKw1V.png)  
+* new MemoryMemberRepository() 이부분이 중복제거됨->MemoryMemberRepository를 다른구현체로 변경할때 한 부분만 변경하면된다.
+* Appconfig를 보면 역할과 구현 클래스가 한눈에 들어온다. -> 애플리케이션 전체 구성이 어떻게 되었는지 빠르게 파악할수있다. 
+
+
 ***
+## 새로운 구조와 할인 정책 적용
+* AppConfig에서 역할과 구현을 구분했기때문에 할인 정책을 새롭게 적용하려면 AppConfig에서 할인 역할부분만 수정하면된다.
+* AppConfig때문에 사용영역과 구성영역으로 역할이 구분되었다.
+* 이제 할인 정책을 변경해도 애플리케이션의 구성 역할을 담당하는 AppConfig만 변경하면됨. 클라이언트코드인 OrderServiceImpl를 포함해서 사용영역의 어떤 코드도 변경할 필요는 없다. 
