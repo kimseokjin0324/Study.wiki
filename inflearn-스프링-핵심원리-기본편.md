@@ -481,3 +481,40 @@ EJB 등장으로 개발자는 비지니스 로직에 집중할수있는 환경 �
 * AppConfig 처럼 객체를 생성하고 관리하면서 의존관계를 연결해주는것을 IoC컨테이너 또는 DI컨테이너라고함  
 * 의존관계 주입에 초점을 맞추어 최근에는 주로 DI컨테이너라고 함
 
+
+
+## 스프링으로 전환
+지금까지 순수한 자바 코드만으로 DI를 적용, 이제 스프링을 사용해보자
+
+> AppConfig를 스프링 기반으로 변경하기  
+> ![](https://ifh.cc/g/EVcG8a.png)
+
+> memberapp 스프링적용(결과)    
+> ![](https://ifh.cc/g/2FmEwl.png)
+
+> orderapp 스프링적용(결과)  
+> ![](https://ifh.cc/g/ISKA6c.png)  
+> ![](https://ifh.cc/g/2lRS4o.png)
+
+* 코드를 실행하면 스프링 관련 로그가 몇줄 실행 되면서 기존과 동일한 결과가 출력됨
+
+### 스프링 컨테이너
+* ApplicationContext를 스프링 컨테이너라고 함
+* 기존에는 개발자가 AppConfig를 사용해서 직접 객체를 생성하고 DI를 했지만,이제부터는 스프링 컨테이너를 통해서 사용
+* 스프링 컨테이너는 @Configuration이 붙은 AppConfig를 설정(구성)정보로 사용,여기서 @Bean이라고 적힌 메서드들 모두 호출해서 반환된 객체를 스프링 컨테이너에 등록한다. 이렇게 스프링 컨테이너에 등록된 객체를 스프링 빈이라고 한다. 
+* 스프링 빈은 @Bean이 붙은 메서드 명을 스프링빈의 이름으로 사용한다{memberService, orderService}
+* 이전에는 개발자가 필요한 객체를 AppConfig를 사용해서 직접 조회, 이제부터는 스프링 컨테이너를 통해서 필요한 스프링 빈(객체)를 찾아야한다. 스프링빈은 applicationContext.getBean() 메서드를사용해서 찾을 수 있다.
+* 기존에는 개발자가 직접 자바코드로 모든것을 했다면 이제부터는 스프링 컨테이너에 객체를 스프링빈으로 등록하고 스프링컨테이너에서 스프링 빈을 찾아서 사용하도록 변경되었다. 
+
+-> 스프링 컨테이너를 사용하면 어떤장점이 있는지는 아직모르겟다 복잡해진거같은데.. 아직 헷갈리는 부분이다.
+
+***
+## 스프링 컨테이너와 스프링 빈 
+### 스프링 컨테이너 생성
+스프링 컨테이너가 생성되는 과정  
+// 스프링 컨테이너 생성  
+ApplicationContext applicationContext = new AnnotationConfigurationContext(AppConfig.class);  
+* ApplicationContext를 스프링 컨테이너라 한다(ApplicationContext는 인터페이스임-> 다형성 적용가능)
+* 스프링컨테이너는 XML 기반으로 만들수잇고, 애노테이션 기반의 자바 설정 클래스로 만들수 있다.
+* 직전에 AppConfig를 사용했던 방식이 애노테이션 기반의 자바설정클래스로 스프링 컨테이너를 만든것  
+![](https://ifh.cc/g/W2HNKx.png)  
