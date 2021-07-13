@@ -518,3 +518,31 @@ ApplicationContext applicationContext = new AnnotationConfigurationContext(AppCo
 * 스프링컨테이너는 XML 기반으로 만들수잇고, 애노테이션 기반의 자바 설정 클래스로 만들수 있다.
 * 직전에 AppConfig를 사용했던 방식이 애노테이션 기반의 자바설정클래스로 스프링 컨테이너를 만든것  
 ![](https://ifh.cc/g/W2HNKx.png)  
+
+
+## 스프링 컨테이너의 생성 과정
+
+1. 스프링 컨테이너 생성  
+![](https://ifh.cc/g/9l6AZB.png)  
+* key는 빈이름 값은 빈 객체가 됨
+2. 스프링 빈 등록  
+![](https://ifh.cc/g/ZqxEdY.png)  
+* 빈이름
+  - 빈이름은 메서드 이름을 사용
+  - 빈이름을 직접 부여할수도 있다. (@Bean(name="memberService2))
+* 빈 이름은 항상 다른이름을 부여해야함(같은이름은 다른빈이 무시되거나 기존 빈을 덮어버리거나 오류가 뜰수도)
+
+3. 스프링 빈 의존관계 설정- 준비
+![](https://ifh.cc/g/x0vidP.png)  
+* 위에서 객체를 생성을 했다. 의존관계를 준비한다
+4. 스프링 빈 의존관계 설정 -완료  
+![](https://ifh.cc/g/XH3hNm.jpg)  
+* 스프링 컨테이너는 설정 정보를 참고해서 의존관계를 주입(DI)한다
+* 단순한 자바 코드를 호출하는것 같지만,차이가있음  
+
+> 정리  
+> 스프링 컨테이너를 생성하고,설정(구성)정보를 참고해서 스프링 빈도 등록하고, 의존관계도 설정함   
+
+
+
+
