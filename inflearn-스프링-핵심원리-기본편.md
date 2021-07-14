@@ -616,5 +616,21 @@ ApplicationContext가 제공하는 부가기능이 존재한다
 
 ***
 ## 다양한 설정 형식 지원- 자바 코드, XML
-* 
+* 스프링 컨테이너는 다양한 형식의 설정 정보를 받아드릴 수 있게 유연하게 설계되어 있다.
+  - 자바 코드, XML, Groovy등등
+![](https://ifh.cc/g/axROdQ.png)  
+### 애노테이션 기반 자바 코드 설정 사용
+* 지금까지 했던것 
+* new AnnotationConfigApplicationContext(AppConfig.class)
+* AnnotationConfigApplicationContext 클래스를 사용하면서 자바코드로된 설정 정보를 넘기면됨
+### XML 설정 사용
+* 최근에는 스프링 부트를 많이 사용하면서 XML 기반의 설정을 잘 사용하지 않는다. 아직많은 레거시 프로젝트들이 XML로 되어있고, XML을 사용하면 컴파일 없이 빈 설정 정보를 변경할 수 있는 장점도 있으므로 한번쯤 배워두는 것도 괜찮다.
+* GenericXMLApplicationContext를 사용하면서 xml 설정파일을 넘기면된다.  
+![](https://ifh.cc/g/tcmoB6.png)    
+![](https://ifh.cc/g/HpK3YJ.png)  
+appConfig.xml과 appConfig.java를 비교를 해보면 구조와 모습이 똑같음을 알수있다.  
+![](https://ifh.cc/g/FbGj3J.png)  
+테스트코드를 진행을 해보면 자바코드 설정을 사용한것과 동일하게 실행 됨을 볼수있다. 이렇게 실습을 한 이유는 자바코드로 설정된 정보를 XML 설정으로도 만들수있고 구조에대해서도 어떻게 생긴건지 알수있기때문이다. 
+
+
 
