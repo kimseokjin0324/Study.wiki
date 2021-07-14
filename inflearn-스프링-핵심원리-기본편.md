@@ -558,7 +558,17 @@ ApplicationContext applicationContext = new AnnotationConfigurationContext(AppCo
   - ROLE_INFRASTRUCTURE:스프링이 내부에서 사용하는빈
 
 
+## 스프링 빈 조회- 기본
+스프링 컨테이너에서 스프링 빈을 찾는 가장 기본적인방법
+* ac.getBean(빈이름,타입)
+* ac.getBean(타입)
+* 조회 대상 스프링 빈이 없으면 예외 발생
+![](https://ifh.cc/g/8l9z9U.png)  
 
+
+## 스프링 빈 조회-동일한 타입이 둘이상인 경우
+* 타입으로 조회시 같은 타입의 스프링 빈이 둘 이상이면 오류가 발생한다 -> 이때는 빈 이름을 지정
+* ac.getBeanOfType()을 사용하면 해당 타입의 모든 빈을 조회할수있다.
 
 
 
