@@ -543,6 +543,22 @@ ApplicationContext applicationContext = new AnnotationConfigurationContext(AppCo
 > 정리  
 > 스프링 컨테이너를 생성하고,설정(구성)정보를 참고해서 스프링 빈도 등록하고, 의존관계도 설정함   
 
+## 컨테이너에 등록된 모든 빈 조회
+스프링 컨테이너에  제대로 등록됐는지확인  
+![](https://ifh.cc/g/ruEs4b.png)  
+![](https://ifh.cc/g/MD5YJb.png)  
+* 모든 빈 출력하기
+  - 실행하면 스프링에 등록된 모든 빈정보를 출력할수 있다.
+  - ac.getBeanDefintionNames(): 스프링에 등록된 모든 빈 이름을 조회한다.
+  - ac.getBean(): 빈 이름으로 빈 객체(인스턴스)를 조회한다
+* 애플리케이션 빈 출력하기
+  - 스프링이 내부에서 사용하는 빈을 제외하고, 내가 등록한 빈만 출력하기
+  - 스프링이 내부에서 사용하는 빈은 getRole()로 구분할수있다.
+  - ROLE_APPLICATION:일반적으로 사용자가 정의한 빈
+  - ROLE_INFRASTRUCTURE:스프링이 내부에서 사용하는빈
+
+
+
 
 
 
