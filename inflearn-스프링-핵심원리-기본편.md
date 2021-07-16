@@ -762,9 +762,22 @@ memberService1,memberService2가 다른게 생성됨을 알수있다(총 객체�
 모든 비밀은 @Configuration을 적용한 AppConfig에 있다. 
 ![](https://ifh.cc/g/s35pNq.jpg)  
 ![](https://ifh.cc/g/w5Kj2Z.png)  
+![](https://ifh.cc/g/X39B9E.png)  
+> 참고 AppConfig@CGLIB은 AppConfig의 자식 타입이므로, AppConfig 타입으로 조회 할 수 있다.
+
+## @Configuration을 적용하지않고 @Bean 만 적용하면 어떻게 될까
+@Configuration을 붙이면 바이트코드를 조작하는 CGLIB 기술을 사용해서 싱글톤을 보장하지만, 만약 @Bean 만 적용하면 어떻게 될까 => 결론은 된다 but 문제가 발생  
+
+다른 싱글톤이 깨짐 memberRepository가 3번 호출이됨 1번은 @Bean에 의해 스프링 컨테이너에 등록하기 위해서이고 2번은 각각 memberRepository()를 호출하면서 발생한 코드
+
+> 정리  
+> * @Bean만 사용해도 스프링 빈으로 등록되지만,싱글톤을 보장하지 않는다  
+>     - memberRepository()처럼 의존관계 주입이 필요해서 메서드를 직접 호출할때 싱글톤을 보장하지 않는다
+> * 크게 고민할 것이 없다. 스프링 설정 정보는 항상 @Configuration을 사용하자 
 
 
 
+ 
 
 
 
