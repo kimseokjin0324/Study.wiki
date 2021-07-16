@@ -710,6 +710,66 @@ memberService1,memberService2가 다른게 생성됨을 알수있다(총 객체�
 > * 결론적으로 유연성이 떨어짐  
 > * 안티패턴으로 불리기도 함
 
+## 싱글톤 컨테이너
+스프링 컨테이너는 싱글톤 패턴의 문제점을 해결하면서, 객체 인스턴스를 싱글톤(1개만 생성)으로 관리한다. 지금까지 우리가 학습한 스프링 빈이 바로 싱글톤으로 관리되는 빈이다.
+
+### 싱글톤 컨테이너
+* 스프링 컨테이너는 싱글톤 패턴을 적용하지 않아도, 객체 인스턴스를 싱글톤으로 관리한다.
+   - 이전에 설명한 컨테이너 생성과정을 자세히 보자, 컨테이너는 객체를 하나만 생성해서 관리함
+* 스프링 컨테이너는 싱글톤 컨테이너 역할을 한다. 이렇게 싱글톤 객체를 생성하고 관리하는 기능을 싱글톤 레지스트리라 한다.
+* 스프링 컨테이너의 이런 기능 덕분에 싱글톤 패턴의 모든 단점을 해결하면서 객체를 싱글톤으로 유지할수 있다.
+  - 싱글톤 패턴을 위한 지저분한 코드가 들어가지 않아도 된다.
+  - DIP,OCP,테스트,private 생성자로 부터 자유롭게 싱글톤을 사용할 수 있다. 
+
+스프링 컨테이너를 사용하는 테스트 코드  
+![](https://ifh.cc/g/5lZtFn.png)  
+![](https://ifh.cc/g/qFyjZI.png)  
+99퍼는 singletonBean을 사용 가끔 빈 스코프를 사용  
+
+## 싱글톤 방식의 주의점 (실무에서 중요함)
+* 싱글톤 패턴이나, 스프링 같은 싱글톤 컨테이너를 사용하든, 객체 인스턴스를 하나만 생성해서 공유하는 싱글톤 방식은 여러 클라이언트가 하나의 같은 객체 인스턴스를 공유하기 때문에 싱글톤 객체는 상태를 유지(stateful)하게 설계하면 안된다.
+* 그래서 무상태(stateless)로 설계해야 함
+  - 특정 클라이언트에 의존적인 필드가 있으면 안됨(특정 클라이언트가 값을 바꾸면안됨) 
+  - 특정 클라이언트가 값을 변경할 수 있는 필드가 있으면 안됨
+  - 가급적 읽기만 가능해야 함-> 즉 수정하게 하면안됨 
+  - 필드 대신에 자바에서 공유되지 않는, 지역변수, 파라미터, ThreadLocal 등을 사용해야 함
+* 스프링 빈의 필드에 공유 값을 설정하면 정말 큰 장애가 발생할수 있다.
+
+![](https://ifh.cc/g/c69ggx.png)    
+![](https://ifh.cc/g/ZWFIwt.png) 
+![](https://ifh.cc/g/dOz5AG.png)  
+ 
+***
+## @Configuration과 싱글톤
+그런데 이상한점이 있음!, AppConfig 코드를 확인해보자  
+![](https://ifh.cc/g/LMKw1V.png)  
+* @Bean memberService 빈을 만드는 코드를 보면 memberRepository()를 호출
+   - 이 메서드를 호출하면 new MemoryMemberRepository()을 호출 
+* @Bean orderService빈을 만드는 코드를 보면 memberRepository()를 호출
+   - 이 메서드를 호출하면 new MemoryMemberRepository()을 호출  
+
+결과적으로 각각 다른 2개의 MemoryMemberRepository가 생성되면서 싱글톤이 깨지는게 아닌가? 라는 의구심이든다(스프링컨테이너가 어떻게 처리하는지 궁금)-> 테스트 코드로 돌려보기  
+
+![](https://ifh.cc/g/Bp39ux.jpg)  
+* 확인해보면 memberRepository 인스턴스는 모두 같은 인스턴스가 공유되어 사용
+* AppConfig의 자바 코드를 보면 분명 각각 2번 new MemoryMemberRepository 호출해서 다른 인스턴스가 생성 되어야 하는데 뭘까-> 확인해보기
+![](https://ifh.cc/g/YRTZSt.png)  
+![](https://ifh.cc/g/VcC4v5.png)  
+![](https://ifh.cc/g/JaUBcU.png)  
+
+## @Configuration과 바이트코드 조작의 마법
+스프링 컨테이너는 싱글톤 레지스트리다. 따라서 스프링 빈이 싱글톤이 되도록 보장해주어야 한다. 그런데 스프링이 자바코드까지 어떻게 하기는 어렵다. 자바코드를 보면 memberRepository가 분명 3번 호출되야하는게 맞음 그래서 스프링은 클래스와 바이트코드를 조작하는 라이브러리를 사용한다  
+모든 비밀은 @Configuration을 적용한 AppConfig에 있다. 
+![](https://ifh.cc/g/s35pNq.jpg)  
+![](https://ifh.cc/g/w5Kj2Z.png)  
+
+
+
+
+
+
+
+
 
 
 
