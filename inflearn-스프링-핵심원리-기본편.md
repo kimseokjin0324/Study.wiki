@@ -775,6 +775,53 @@ memberService1,memberService2가 다른게 생성됨을 알수있다(총 객체�
 >     - memberRepository()처럼 의존관계 주입이 필요해서 메서드를 직접 호출할때 싱글톤을 보장하지 않는다
 > * 크게 고민할 것이 없다. 스프링 설정 정보는 항상 @Configuration을 사용하자 
 
+## 컴포넌트 스캔
+
+### 컴포넌트 스캔과 의존관계 자동 주입 시작하기 
+* 지금까지 스프링 빈을 등록할 때는 자바 코드의 @Bean이나 XML의 <bean> 등을 통해서 설정 정보에 직접 등록할 스프링 빈을 나열했다.
+* 예제에서 몇개가 안되었지만, 이렇게 등록해야 할 스프링 빈이 수십, 수백개가 되면 일일이 등록하기 귀찮고, 설정 정보도 커지고, 누락하는 문제도 발생한다. 
+* 그래서 스프링은 설정 정보가 없어도 자동으로 스프링 빈을 등록하는 컴포넌트 스캔이라는 기능을 제공한다.
+* 또 의존관계도 자동으로 주입하는 @Autowired 라는 기능도 제공한다.
+
+![](https://ifh.cc/g/42f8KW.png)  
+* 컴포넌트 스캔을 사용하려면 먼저 @ComponentScan을 설정 정보에 붙여주면 된다.
+* 기존의 AppConfig와는 다르게 @Bean으로 등록한 클래스가 하나도 없다. 
+![](https://ifh.cc/g/cSEKKe.png)  
+이제 각 클래스가 컴포넌트 스캔의 대상이 되도록 @Component 애노테이션을 붙여줌  
+![](https://ifh.cc/g/0YKYRi.png)  
+* 이전에 AppConfig에서는 @Bean으로 직접 설정 정보를 작성했고, 의존관계도 직접 명시를 했다. 이제는 이런 설정 정보 자체가 없기때문에 의존관계 주입도 이 클래스 안에서 해결해야함
+* @Autowired는 의존관계를 자동으로 주입해준다.  
+
+OrderServiceImpl에도 위와 같이 @Component@Autowired를 추가해준다.  
+* @Autowired를 사용하면 생성자에서 여러 의존관계도 한꺼번에 주입받을 수 있다.  
+![](https://ifh.cc/g/jusPjN.png)  
+* AnnotationConfigApplicationContext를 사용하는것은 기존과 동일
+* 설정 정보로 AutoAppConfig 클래스를 넘겨줌
+* 실행해보면 잘되는것을 확인할수잇다. 
+로그를 잘보면 컴포넌트 스캔이 잘 동작함을 알수있음 
+![](https://ifh.cc/g/4wI9yD.png)  
+
+컴포넌트 스캔과 자동 의존관계 주입이 어떻게 동작하는지에 대한 그림  
+1. @ComponentScan
+![](https://ifh.cc/g/6wZ8GS.jpg)  
+* @ComponentScan은 @Component가 붙은 모든 클래스를 스프링 빈으로 등록
+* 이때 스프링 빈의 기본이름은 클래스명을 사용, 맨앞글자만 소문자로 사용  
+   - 빈 이름 기본 전략:MemberServiceImpl 클래스->memberServiceImpl
+   - 빈 이름 직접 지정: 만약 스프링 빈의 이름을 직접 지정하고 싶음녀 @Component("memberService2")이런식으로 이름을 부여하면 됨
+
+2. @Autowired의존관계 자동 주입
+![](https://ifh.cc/g/bTPd1U.jpg)  
+* 생성자에 @Autowired 를 지정하면, 스프링 컨테이너가 자동으로 해당 스프링 빈을 찾아서 주입
+* 이때 기초 조회 전략은 타입이 같은 빈을 찾아서 주입한다
+   - getBean(MemberRepository.class)와 동일하다고 이해하면 된다.
+* 생성자에 파라미터가 많아도 다 찾아서 자동으로 주입함 
+
+
+
+
+    
+
+
 
 
  
