@@ -993,6 +993,29 @@ final은 값은 꼭있어야한다는 뜻임(세팅을 해야한다는뜻)
 * 항상 생성자 주입을 선택하자, 그리고 가끔 옵션이 필요하면 수정자 주입을 선택해라, 필드 주입은 사용하지 않는것이 좋다. 
 
 ## 롬복과 최신 트렌드 
+막상 개발을 하면 대부분이 불변이고 생성자에 final 키워드를 사용하게 됨  
+그런데 생성자도 만들어야 하고, 주입 받은 값을 대입하는 코드도 만들어야하고 필드 주입처럼 편리하게 사용하는 방법을 알아야함  
+
+1. Prefrences(윈도우 File Settings) plugin lombok 검색 설치 실행 (재시작)
+2. Prefrences Annotation Processors 검색 Enable annotation processing 체크 (재시작)
+3. 임의의 테스트 클래스를 만들고 @Getter, @Setter 확인  
+![](https://ifh.cc/g/Z3aHJg.png)  
+롬복은 getter setter를 Annotation으로 선언하면 자동으로 getXxx,setXxx를 만들어준다.  
+실무에서 많이 쓰임  
+
+이제 기존코드를 수정해보기 
+![](https://ifh.cc/g/S5EkGC.png)  
+롬복을 적용을 하면  
+![](https://ifh.cc/g/dG28xK.png)  
+롬복 라이브러리가 제공하는 @RequiredArgsConstructor 기능을 사용하면 final이 붙은 필드를 모아서 생성자를 자동으로 만들어준다. (다음 코드에는 보이지 않지만 실제 호출 가능하다.)  
+이렇게 하면 의존관계 추가할때도 편리하고 실무에서 많이 사용이 되는 기능이다.  
+
+> 정리  
+> 최근에는 생성자를 딱 1개 두고, @Autowired를 생략하는 방법을 주로 사용함, 여기에 Lombok 라이브러리의 @RequireArgsConstructor 함게 사용하면 기능은 다 제공하고, 코드는 깔끔하게 사용할 수 있다.  
+
+## 조회 빈이 2개 이상 -문제  
+
+
 
 
 
