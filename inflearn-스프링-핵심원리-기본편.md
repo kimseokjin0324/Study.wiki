@@ -1014,6 +1014,19 @@ final은 값은 꼭있어야한다는 뜻임(세팅을 해야한다는뜻)
 > 최근에는 생성자를 딱 1개 두고, @Autowired를 생략하는 방법을 주로 사용함, 여기에 Lombok 라이브러리의 @RequireArgsConstructor 함게 사용하면 기능은 다 제공하고, 코드는 깔끔하게 사용할 수 있다.  
 
 ## 조회 빈이 2개 이상 -문제  
+@Autowired 는 타입(Type)으로 조회한다.
+![](https://ifh.cc/g/TuWuoU.png)  
+타입으로 조회하기 때문에 마치 다음 코드와 유사하게 동작(실제로는 더많은 기능을 제공)  
+ac.getBean(DiscountPolicy.class)  
+
+스프링 빈 조회해서 학습했듯이 타입으로 조회하면 선택된 빈이 2개 이상일 때 문제가 발생  
+DiscountPolicy의 하위타입인 FixDiscountPolicy, RateDiscountPolicy 둘다 스프링 빈으로 선언해보자  
+
+![](https://ifh.cc/g/uLXZn3.png)  
+
+이때 하위 타입으로 지정할 수 도 있지만, 하위 타입으로 지정하는 것은 DIP를 위배, 유연성이 떨어짐  
+이름만 다르고, 완전히 똑같은 타입의 스프링 빈이 2개 있을 때 해결이 안됨.  
+스프링 빈을 수동 등록해도 문제가 해결되지만, 의존 관계 자동 주입에서 해결하는 여러 방법이 있음  
 
 
 
