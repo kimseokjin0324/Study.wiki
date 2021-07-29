@@ -1028,6 +1028,61 @@ DiscountPolicy의 하위타입인 FixDiscountPolicy, RateDiscountPolicy 둘다 �
 이름만 다르고, 완전히 똑같은 타입의 스프링 빈이 2개 있을 때 해결이 안됨.  
 스프링 빈을 수동 등록해도 문제가 해결되지만, 의존 관계 자동 주입에서 해결하는 여러 방법이 있음  
 
+## @Autowired 필드명, @Quilifier,@Primary
+해결 방법  
+조회 대상 빈이 2개 이상일 때 해결 방법  
+* @Autowired 필드 명 매칭
+* @Quilifier->@Quilifier끼리 매칭->빈 이름 매칭
+* @Primary 사용 
+
+### @Autowired 필드 명 매칭
+@Autowired는 타입 매칭을 시도하고, 이때 여러 빈이 있으면 필드 이름 이나 파라미터 이름 으로 빈 이름을 추가 매칭한다.  
+![](https://ifh.cc/g/Q67gt2.png)  
+![](https://ifh.cc/g/5Agxjc.png)  
+필드명이 rateDiscountPolicy 이므로 정상 주입됨  
+필드 명 매칭은 먼저 타입 매칭을 시도 하고 그 결과에 여러 빈이 있을 때 추가로 동작하는 기능  
+
+@Autowired 매칭 정리  
+1. 타입 매칭
+2. 타입 매칭의 결과가 2개 이상일 때 필드 명,파라미터 명으로 빈 이름 매칭  
+
+
+### @Quilifier 사용
+@Quilifer는 추가 구분자를 붙여주는 방법, 주입시 추가적인 방법으로 제공하는 것이지 빈 이름을 변경하는것은 X  
+
+![](https://ifh.cc/g/jURJkc.png)  
+![](https://ifh.cc/g/ELtdyK.png)  
+@Quilifier로 주입할때 @Quilifier("mainDiscountPolicy")를 못찾으면 mainDiscountPolicy라는 이름의 스프링 빈을 추가로 찾는다. 
+직접 빈 등록시에도 @Quailifier를 동일하게 사용할 수 있다.  
+
+@Quilifier 정리  
+1. @Quilifier 끼리 매칭
+2. 빈이름 매칭 
+3. NoSuchBeanDefinitionException 예외발생
+
+### @Primary 사용(자주사용됨)
+@Primary는 우선순위를 정하는 방법, @Autowired시에 여러 빈이 매칭되면 @Primary가 우선권을 갖음  
+rateDiscountPolicy가 우선권을 갖도록 함  
+![](https://ifh.cc/g/iMpQXW.png)  
+코드를 실행해보면 @Primary가 잘 동작함  
+@Quilifier의 단점은 주입 받을때 모든 코드에 @Quilifier를 붙여줘야함 반면에 @Primary를 사용하면 @Quilifier를 붙일 필요가 없음  
+
+> @Primary,@Quilifier 활용  
+> 코드에서 자주 사용하는 메인 데이터베이스의 커넥션을 획득하는 스프링 빈이 있고, 코드에서 특별한 기능으로 가끔 사용하는 서브 데이터베이스의 커넥션을 획득하는 스프링 빈이 있다고 생각해보자, 메인 데이터베이스의 커넥션을 획득하는 스프링 빈은 @Primary를 적용해서 조회하는 곳에서 @Quailifier 지정 없이 편리하게 조회하고, 서브 데이터베이스 커넥션 빈을 획득 할 때는 @Quailifier를 지정해서 명시적으로 획득 하는 방식으로 사용하면 코드를 깔끔하게 유지할 수 있다. 물론 이때 메인 데이터베이스의 스프링 빈을 등록할 때 @Qualifier를 지정해주는 것은 상관없다. 
+
+* 우선순위
+  - @Primary는 기본값 처럼 동작하는것 ,@Quilifier는 매우 상세하게 동작함
+  - 스프링은 자동보다는 수동이 넓은 범위의 선택권보다는 좁은 범위의 선택권이 우선권이 높음-> @Quilifier가 우선권이 높다.  
+
+## 애노테이션 직접 만들기
+
+
+
+
+  
+
+  
+ 
 
 
 
