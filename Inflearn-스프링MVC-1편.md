@@ -241,6 +241,8 @@
 * Web Reactive(완전 최신기술) - Spring WebFlux
 ![](https://ifh.cc/g/Sidu5i.png)  
 
+
+## 자바 뷰 템플릿 역사
 ### HTML을 편리하게 생성하는 뷰 기능
 * JSP
    - 속도 느림, 기능 부족
